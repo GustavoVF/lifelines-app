@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AnonymousPlayer {
+  id         String     @id @db.Uuid
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  lastSeenAt DateTime
+  dayStates  DayState[]
+}
+
+model DayState {
+  id                String          @id @default(uuid()) @db.Uuid
+  anonymousPlayerId String          @db.Uuid
+  gameDate          DateTime        @db.Date
+  attemptsUsed      Int             @default(0)
+  isComplete        Boolean         @default(false)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  anonymousPlayer   AnonymousPlayer @relation(fields: [anonymousPlayerId], references: [id], onDelete: Cascade)
+
+  @@unique([anonymousPlayerId, gameDate])
+}
