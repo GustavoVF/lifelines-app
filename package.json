@@ -1,0 +1,21 @@
+{
+  "name": "lifelines",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "portal",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n PORTAL,SERVER -c cyan,green \"npm run start -w portal\" \"npm run dev -w server\"",
+    "build": "npm run build -w server && npm run build -w portal",
+    "start": "npm run start -w server",
+    "lint": "npm run lint -w server && npm run lint -w portal",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
